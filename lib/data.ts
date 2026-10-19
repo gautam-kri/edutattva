@@ -105,9 +105,9 @@ export const e4 = [
 
 /* Faculty spotlight (mirrors the poster) */
 export const facultySpotlight = [
-  { name: "Kailasam (CRK) Sir", role: "Chemistry Expert", years: "16+", initials: "CRK", photo: "/faculty/kailasam.png" },
-  { name: "Nishant (MNT) Sir", role: "Maths Expert", years: "22+", initials: "MNT", photo: "/faculty/nishant.png" },
-  { name: "Sourav (PSOM) Sir", role: "Physics Expert", years: "21+", initials: "PSOM", photo: "/faculty/sourav.png" },
+  { name: "Kailasam (CRK) Sir", role: "Chemistry Expert", years: "16+", initials: "CRK", photo: "/faculty/kailasam2.jpeg" },
+  { name: "Nishant (MNT) Sir", role: "Maths Expert", years: "22+", initials: "MNT", photo: "/faculty/nishant2.jpeg" },
+  { name: "Sourav (PSOM) Sir", role: "Physics Expert", years: "21+", initials: "PSOM", photo: "/faculty/sourav2.jpeg" },
 ];
 
 /* Full academic leadership */
@@ -119,7 +119,7 @@ export const leadership = [
     subject: "Mathematics",
     years: "22+",
     initials: "MNT",
-    photo: "/faculty/nishant.png",
+    photo: "/faculty/nishant2.jpeg",
   },
   {
     name: "Sourav Mondal",
@@ -128,7 +128,7 @@ export const leadership = [
     subject: "Physics",
     years: "21+",
     initials: "PSOM",
-    photo: "/faculty/sourav.png",
+    photo: "/faculty/sourav2.jpeg",
   },
   {
     name: "Kailasam Ramamoorthy",
@@ -137,25 +137,25 @@ export const leadership = [
     subject: "Chemistry",
     years: "16+",
     initials: "CRK",
-    photo: "/faculty/kailasam.png",
+    photo: "/faculty/kailasam2.jpeg",
   },
   {
     name: "Rahul Kumar Ojha",
-    alias: "Director",
+    alias: "MRKO Sir",
     title: "Director — Mathematics & Results Excellence",
     subject: "Mathematics",
     years: "15+",
     initials: "RKO",
-    photo: "/faculty/rahul.png",
+    photo: "/faculty/rahul2.jpeg",
   },
   {
     name: "K. N. Bhargava Mondem",
-    alias: "Director",
+    alias: "BBM Sir",
     title: "Director — Biology & Academic Excellence (NEET)",
     subject: "Biology",
     years: "14+",
     initials: "KNB",
-    photo: "/faculty/bhargava.png",
+    photo: "/faculty/bhargava2.jpeg",
   },
 ];
 
@@ -241,17 +241,23 @@ export const foundationWhy = [
   { title: "Future Advantage in 9–12", desc: "A strong foundation makes the path to JEE, NEET & Boards easier." },
 ];
 
+/** Timing caveat shown under the Edu Edge and Edu Ignite fee tables. */
+export const timingsFootnote =
+  "Timings are indicative and may change due to prevailing situation if needed.";
+
 export const foundationFees = {
   columns: ["Grade 6", "Grade 7", "Grade 8"],
   rows: [
     {
-      mode: "Integrated (within school hours)",
+      mode: "Integrated",
       location: "SJPS St John's, Siruseri",
+      timing: "Within school hours",
       prices: ["₹49,560", "₹49,560", "₹56,640"],
     },
     {
-      mode: "Coaching (Sunday, 6 hrs)",
+      mode: "Coaching",
       location: "SJPS St John's, Siruseri",
+      timing: "Sunday · 6 hrs",
       prices: ["₹42,000", "₹42,000", "₹48,000"],
     },
   ],
@@ -262,7 +268,7 @@ export const igniteWhy = [
   { title: "Classroom & Integrated", desc: "A JEE/NEET foundation program for Grade 9 & 10, delivered within your school framework." },
   { title: "Board + Competitive, Together", desc: "School and competitive preparation move as one, with no duplication of effort." },
   { title: "Three Tiers to Choose From", desc: "Ignite+ (Integrated, within school hours), Edu Ignite (Hybrid) or Ignite Online (live streaming)." },
-  { title: "Study Material Included", desc: "Integrated and Hybrid fees include Edutattva study material and online testing platform access." },
+  { title: "Study Material Included", desc: "Every fee includes Edutattva study material and online testing platform access." },
   { title: "Available at Two Campuses", desc: "Offered at SJPS (St John's), Siruseri and BHIS (Billabong), Kelambakkam." },
   { title: "Flexible Installments", desc: "Installment options are available for both Grade 9 and Grade 10." },
 ];
@@ -273,23 +279,27 @@ export const igniteFees = {
     {
       tier: "Ignite Online",
       mode: "Online",
-      location: "Live streaming — 2 hrs/day, 2 days/week, 6–8 PM",
-      prices: ["₹50,000", "₹50,000"],
+      location: "Live streaming",
+      timing: "Sunday 5 hrs (online) · Weekday 1.5 hrs, 1 day/week",
+      prices: ["₹45,000", "₹45,000"],
     },
     {
       tier: "Edu Ignite",
-      mode: "Hybrid — Sunday 6 hrs offline + weekday online (2 hrs/day, 2 days/week, 6–8 PM)",
-      location: "SJPS Siruseri (offline) + Online",
+      mode: "Hybrid",
+      location: "SJPS Siruseri + Online",
+      timing: "Sunday 5 hrs (offline) · Weekday 1.5 hrs, 1 day/week (online)",
       prices: ["₹65,000", "₹65,000"],
     },
     {
       tier: "Ignite+",
-      mode: "Integrated (within school hours)",
+      mode: "Integrated",
       location: "SJPS Siruseri or BHIS Kelambakkam",
-      prices: ["₹80,000", "₹80,000"],
+      timing: "Within school hours",
+      prices: ["Enquire", "Enquire"],
     },
   ],
   installments: "Installments available.",
+  timingNote: timingsFootnote,
 };
 
 /* Edu Edge (11–12) */
@@ -334,23 +344,27 @@ export const edgeFees = {
     {
       tier: "Edu Edge Online",
       mode: "Online",
-      location: "Live streaming — 2 hrs/day, 3 days/week, 6–8 PM",
-      prices: ["₹50,000", "₹40,000"],
+      location: "Live streaming",
+      timing: "Weekdays 2 hrs/day, 3 days/week · 6–8 PM",
+      prices: ["₹55,000", "₹55,000"],
     },
     {
       tier: "Edu Edge",
-      mode: "Hybrid — Sunday 6 hrs + weekday online (2 hrs/day, 3 days/week, 6–8 PM)",
-      location: "SJPS Siruseri (offline) + Online",
+      mode: "Hybrid",
+      location: "SJPS Siruseri + Online",
+      timing: "Sunday 6 hrs (offline) · Weekdays 2 hrs/day, 3 days/week, 6–8 PM (online)",
       prices: ["₹80,000", "₹75,000"],
     },
     {
       tier: "Edu Edge+",
-      mode: "Integrated (within school hours)",
+      mode: "Integrated",
       location: "BHIS Kelambakkam",
-      prices: ["₹100,000", "₹100,000"],
+      timing: "Within school hours",
+      prices: ["Enquire", "Enquire"],
     },
   ],
   installments: "Installments available.",
+  timingNote: timingsFootnote,
 };
 
 /* Edu Edge Online comparison */
@@ -427,7 +441,7 @@ export const faqs = [
   },
   {
     q: "What is included in the fee?",
-    a: "Integrated and Hybrid fees include Edutattva study material, online testing platform access and all applicable taxes. Online program fees do not include study material — books may be purchased separately for ₹5,000. There are no hidden charges.",
+    a: "Every program fee includes Edutattva study material, online testing platform access and all applicable taxes. Nothing is sold separately and there are no hidden charges.",
   },
   {
     q: "Where are the campuses?",
@@ -444,16 +458,9 @@ export const faqs = [
 ];
 
 export const feeIncludes =
-  "Integrated and Hybrid fees include Edutattva study material, online testing platform access, and are inclusive of all taxes.";
+  "Every fee includes Edutattva study material and online testing platform access, and is inclusive of all taxes.";
 
-/* Fee-table footnotes — shared by the Edu Edge and Edu Ignite pages. */
-export const onlineMaterialNote = {
-  title: "Online programs — study material",
-  body: "Edutattva study material is not included in any Online program fee. Books may be purchased separately.",
-  price: "₹5,000",
-  priceLabel: "Books, purchased separately",
-};
-
+/* Fee-table footnote — shared by the Edu Edge and Edu Ignite pages. */
 export const singleSubjectNote = {
   title: "Single-subject tutoring — Hybrid & Online",
   body: "Available on request, though we don't recommend it: competitive preparation works best as a full program across all subjects.",

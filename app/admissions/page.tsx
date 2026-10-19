@@ -24,7 +24,7 @@ const reassurance: { icon: IconName; tone: string; title: string; desc: string }
     icon: "check",
     tone: "bg-royal/12 text-royal",
     title: "No hidden charges",
-    desc: "Integrated and Hybrid fees include Edutattva study material, online testing platform access and all taxes.",
+    desc: "Every fee includes Edutattva study material, online testing platform access and all taxes.",
   },
   {
     icon: "pin",

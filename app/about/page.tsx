@@ -95,8 +95,8 @@ export default function AboutPage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { n: "Nishant Tripathi", a: "MNT Sir — Co-Founder & CASO", photo: "/faculty/nishant.png" },
-              { n: "Sourav Mondal", a: "PSOM Sir — Co-Founder & CAOO", photo: "/faculty/sourav.png" },
+              { n: "Nishant Tripathi", a: "MNT Sir — Co-Founder & CASO", photo: "/faculty/nishant2.jpeg" },
+              { n: "Sourav Mondal", a: "PSOM Sir — Co-Founder & CAOO", photo: "/faculty/sourav2.jpeg" },
             ].map((c) => (
               <Reveal key={c.n} className="h-full">
                 <div className="card h-full overflow-hidden">

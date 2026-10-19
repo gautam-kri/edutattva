@@ -48,9 +48,9 @@ const merit2026: Promo = {
     "Recognise the potential. Plan the next step. A free subject-wise report, a preparation roadmap, and scholarship & admission consideration for Foundation, JEE and NEET.",
   blurbShort:
     "For grades 5 to 11 — a free subject-wise report, a preparation roadmap, and scholarship & admission consideration.",
-  barSummary: "Scholarship cum Admission Test · Sun 11 Oct · Class 5–11 · ₹200",
+  barSummary: "Scholarship cum Admission Test · Sun 25 Oct · Class 5–11 · ₹200",
   details: [
-    { k: "Test date", v: "Sun, 11 Oct 2026" },
+    { k: "Test date", v: "Sun, 25 Oct 2026" },
     { k: "Fee", v: "₹200" },
     { k: "Mode", v: "Offline, MCQ" },
     { k: "Duration", v: "2–3 hrs" },
@@ -61,9 +61,10 @@ const merit2026: Promo = {
   formUrl: "https://forms.gle/htzXa1U7LedMKymZ8",
   brochureUrl: "/merit-brochure-26.pdf",
   enquiryMessage: "I'd like to know more about MERIT 2026",
-  /** Assumed to be the night before the test — update once the real deadline is set. */
-  registrationCloses: "2026-10-10T23:59:59+05:30",
-  showUntil: "2026-10-11T23:59:59+05:30",
+  /** Countdown target: registration shuts the night before the test. */
+  registrationCloses: "2026-10-24T23:59:59+05:30",
+  /** Banner stays up through test day, by then reading "Registration is now closed." */
+  showUntil: "2026-10-25T23:59:59+05:30",
 };
 
 /** The promotion currently on the site. Set to null to remove it. */

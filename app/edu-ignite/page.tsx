@@ -13,7 +13,7 @@ import Icon, { type IconName } from "@/components/Icon";
 export const metadata: Metadata = {
   title: "Edu Ignite & Ignite+ (Grades 9–10) — JEE/NEET Foundation Program",
   description:
-    "Edu Ignite: Classroom & Integrated JEE/NEET foundation program for Grade 9 & 10. Ignite+ (Integrated) ₹80,000, Edu Ignite (Hybrid) ₹65,000 or Ignite Online ₹50,000. Installments available. SJPS Siruseri & BHIS Kelambakkam.",
+    "Edu Ignite: Classroom & Integrated JEE/NEET foundation program for Grade 9 & 10. Edu Ignite (Hybrid) ₹65,000, Ignite Online ₹45,000 all-inclusive, or Ignite+ (Integrated) on enquiry. Installments available. SJPS Siruseri & BHIS Kelambakkam.",
 };
 
 const whyIcons: IconName[] = ["cap", "layers", "globe", "notes", "pin", "handshake"];
@@ -72,13 +72,18 @@ export default function EduIgnitePage() {
             intro="Each delivery mode is a tier of the program: Ignite Online (live streaming), Edu Ignite (Hybrid — Sunday offline plus weekday online at SJPS Siruseri) and Ignite+ (Integrated, within school hours at SJPS Siruseri or BHIS Kelambakkam). Installments available."
           />
           <div className="mt-8">
-            <FeeTable fee={igniteFees} onlineNote tutoringNote />
+            <FeeTable fee={igniteFees} tutoringNote />
           </div>
         </div>
       </section>
 
       {/* ===== IGNITE ONLINE ===== */}
-      <OnlineSection name="Edu Ignite Online" badge="Grades IX & X · Serious JEE | NEET Aspirants" />
+      <OnlineSection
+        name="Edu Ignite Online"
+        badge="Grades IX & X · Serious JEE | NEET Aspirants"
+        sealSrc="/seal-45.png"
+        sealAmount="45 Thousand"
+      />
 
       <CTABand
         title="Ignite the JEE/NEET journey early"

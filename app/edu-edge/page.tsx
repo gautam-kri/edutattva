@@ -19,7 +19,7 @@ import Icon, { type IconName } from "@/components/Icon";
 export const metadata: Metadata = {
   title: "Edu Edge & Edge+ (Grades 11–12) — JEE, NEET & Boards",
   description:
-    "Edu Edge / Edu Edge+: one system for Boards + JEE (Main & Advanced) + NEET. 1000+ teaching hours, 25,000+ practice questions, 200+ hour Rank Elevate Program & ExamShield. Plus Edu Edge Online for just ₹50,000 all-inclusive.",
+    "Edu Edge / Edu Edge+: one system for Boards + JEE (Main & Advanced) + NEET. 1000+ teaching hours, 25,000+ practice questions, 200+ hour Rank Elevate Program & ExamShield. Plus Edu Edge Online for just ₹55,000 all-inclusive.",
 };
 
 const statIcons: IconName[] = ["clock", "notes", "chart", "shield"];
@@ -160,13 +160,18 @@ export default function EduEdgePage() {
             intro="Each delivery mode is a tier of the program: Edu Edge Online (live streaming), Edu Edge (Hybrid — Sunday offline plus weekday online at SJPS Siruseri) and Edu Edge+ (Integrated, within school hours at BHIS Kelambakkam). Installments available."
           />
           <div className="mt-8">
-            <FeeTable fee={edgeFees} onlineNote tutoringNote />
+            <FeeTable fee={edgeFees} tutoringNote />
           </div>
         </div>
       </section>
 
       {/* ===== EDU EDGE ONLINE ===== */}
-      <OnlineSection name="Edu Edge Online" badge="Grade XI & XII · Serious JEE | NEET Aspirants" />
+      <OnlineSection
+        name="Edu Edge Online"
+        badge="Grade XI & XII · Serious JEE | NEET Aspirants"
+        sealSrc="/seal-55.png"
+        sealAmount="55 Thousand"
+      />
 
       <CTABand
         title={

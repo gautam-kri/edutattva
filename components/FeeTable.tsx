@@ -1,12 +1,14 @@
-import { feeIncludes, onlineMaterialNote, singleSubjectNote } from "@/lib/data";
+import { feeIncludes, singleSubjectNote } from "@/lib/data";
 import Icon from "./Icon";
 
-type FeeRow = { tier?: string; mode: string; location: string; prices: string[] };
+type FeeRow = { tier?: string; mode: string; location: string; timing: string; prices: string[] };
 type Fee = {
   columns: string[];
   rows: FeeRow[];
   remark?: string;
   installments?: string;
+  /** Caveat printed under the table, e.g. that timings may shift. */
+  timingNote?: string;
 };
 
 /** Condensed-bold price, matching the .fee .price treatment inside the table. */
@@ -24,13 +26,10 @@ function Price({ children }: { children: React.ReactNode }) {
 export default function FeeTable({
   fee,
   showIncludes = true,
-  onlineNote = false,
   tutoringNote = false,
 }: {
   fee: Fee;
   showIncludes?: boolean;
-  /** Online fees exclude study material — books sold separately. */
-  onlineNote?: boolean;
   /** Single-subject tutoring pricing for Hybrid & Online. */
   tutoringNote?: boolean;
 }) {
@@ -45,7 +44,8 @@ export default function FeeTable({
           <thead>
             <tr>
               <th scope="col">{hasTiers ? "Tier & Mode" : "Mode"}</th>
-              <th scope="col">Location &amp; Timing</th>
+              <th scope="col">Location</th>
+              <th scope="col">Timings</th>
               {fee.columns.map((c) => (
                 <th key={c} scope="col" className="text-right">
                   {c}
@@ -69,6 +69,7 @@ export default function FeeTable({
                   )}
                 </th>
                 <td className="text-muted">{r.location}</td>
+                <td className="text-muted">{r.timing}</td>
                 {r.prices.map((p, i) => (
                   <td key={i} className="text-right">
                     <span className="price">{p}</span>
@@ -95,6 +96,10 @@ export default function FeeTable({
             <p className="mt-1.5 flex items-start gap-1.5 text-[0.85rem] text-muted">
               <Icon name="pin" size={15} className="mt-0.5 shrink-0 text-royal-400" />
               {r.location}
+            </p>
+            <p className="mt-1 flex items-start gap-1.5 text-[0.85rem] text-muted">
+              <Icon name="clock" size={15} className="mt-0.5 shrink-0 text-royal-400" />
+              {r.timing}
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {r.prices.map((p, i) => (
@@ -125,6 +130,12 @@ export default function FeeTable({
             {feeIncludes}
           </p>
         )}
+        {fee.timingNote && (
+          <p className="flex items-start gap-2">
+            <Icon name="clock" size={17} className="mt-0.5 shrink-0 text-royal-400" />
+            {fee.timingNote}
+          </p>
+        )}
         {fee.remark && (
           <p className="mt-1 rounded-xl border border-gold/40 bg-gold-100/50 px-4 py-3 text-navy">
             <strong className="font-bold">Note:</strong> {fee.remark}
@@ -132,28 +143,9 @@ export default function FeeTable({
         )}
       </div>
 
-      {(onlineNote || tutoringNote) && (
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {onlineNote && (
-            <div className="rounded-2xl border border-sky-200 bg-white p-5">
-              <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky text-royal">
-                  <Icon name="notes" size={18} />
-                </span>
-                <h4 className="text-[1rem] leading-tight">{onlineMaterialNote.title}</h4>
-              </div>
-              <p className="mt-3 text-[0.88rem] leading-relaxed text-muted">
-                {onlineMaterialNote.body}
-              </p>
-              <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-xl bg-sky px-4 py-2.5">
-                <Price>{onlineMaterialNote.price}</Price>
-                <span className="text-[0.8rem] text-muted">{onlineMaterialNote.priceLabel}</span>
-              </div>
-            </div>
-          )}
-
-          {tutoringNote && (
-            <div className="rounded-2xl border border-gold/40 bg-gold-100/50 p-5">
+      {tutoringNote && (
+        <div className="mt-5">
+          <div className="rounded-2xl border border-gold/40 bg-gold-100/50 p-5">
               <div className="flex items-center gap-2.5">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-gold-600">
                   <Icon name="mentor" size={18} />
@@ -171,8 +163,7 @@ export default function FeeTable({
                   </div>
                 ))}
               </div>
-            </div>
-          )}
+          </div>
         </div>
       )}
     </div>

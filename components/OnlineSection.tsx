@@ -8,29 +8,43 @@ const featureIcons: IconName[] = ["chat", "users", "question", "chart", "mentor"
 export default function OnlineSection({
   name,
   badge,
+  sealSrc,
+  sealAmount,
 }: {
   /** e.g. "Edu Edge Online" */
   name: string;
   /** Grade band + audience, shown in the chip directly above the title. */
   badge: string;
+  /** All-inclusive price seal for this tier. */
+  sealSrc: string;
+  /** Spoken form of the figure on the seal, e.g. "55 Thousand". */
+  sealAmount: string;
 }) {
   return (
     <section
       id="online"
       className="section relative overflow-hidden bg-navy pt-12 text-white scroll-mt-20 md:pt-14"
     >
-      {/* Live-class backdrop: scaled to the full width, anchored to the top, and faded
-          out by an overlaid navy gradient — 40% visible at the top, gone by the middle.
-          Overlay alpha is the inverse of the image opacity (0.6 overlay = 40% image). */}
+      {/* Live-class backdrop: a wide crop of a real session, full width and
+          anchored to the top of the section.
+
+          The layer carries the image's own aspect ratio, so the navy gradient
+          painted over it is exactly as tall as the image. That is what keeps
+          the bottom of the photo from showing as a hard line: the gradient hits
+          full navy at 92%, a little before the image ends, and full navy is the
+          section's own background colour, so the two meet invisibly. Sizing the
+          gradient to the section instead would fade at a height unrelated to
+          the image, leaving a visible edge wherever the two disagreed. */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-x-0 top-0"
         style={{
+          aspectRatio: "2560 / 720",
           backgroundImage: [
-            "linear-gradient(to bottom, rgba(10,31,68,0.6) 0%, rgba(10,31,68,0.8) 10%, rgba(10,31,68,0.94) 20%, rgba(10,31,68,1) 30%, rgba(10,31,68,1) 100%)",
-            "url(/photos/online-class.jpg)",
+            "linear-gradient(to bottom, rgba(10,31,68,0.62) 0%, rgba(10,31,68,0.74) 25%, rgba(10,31,68,0.9) 50%, rgba(10,31,68,1) 70%, rgba(10,31,68,1) 100%)",
+            "url(/photos/online-board.jpg)",
           ].join(", "),
-          backgroundSize: "100% 100%, 100% auto",
-          backgroundPosition: "center, center top",
+          backgroundSize: "100% 100%, 100% 100%",
+          backgroundPosition: "center top, center top",
           backgroundRepeat: "no-repeat, no-repeat",
         }}
         aria-hidden="true"
@@ -52,8 +66,8 @@ export default function OnlineSection({
           <div className="flex justify-center lg:justify-start lg:pl-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/edu-edge/seal.png"
-              alt="Just ₹50 Thousand — All Inclusive. No hidden charges, everything included."
+              src={sealSrc}
+              alt={`Just ₹${sealAmount} — all inclusive. No hidden charges, everything included.`}
               className="anim-float w-60 max-w-full drop-shadow-[0_22px_45px_rgba(245,183,0,0.35)]"
             />
           </div>

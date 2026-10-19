@@ -405,7 +405,8 @@ export default function HomePage() {
             }
             intro="Academic minds behind years of IIT-JEE & NEET results at FIITJEE & FGS."
           />
-          {/* MNT & PSOM enlarged on top; CRK, Rahul & Bhargava (his native portrait) beneath, aligned */}
+          {/* MNT & PSOM enlarged on top; CRK, Rahul & Bhargava beneath. Every
+              portrait is a uniform 4:5, so both rows share one ratio. */}
           <div className="mx-auto mt-10 max-w-3xl space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               {facultyTop.map((f, i) => (
@@ -414,7 +415,7 @@ export default function HomePage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               {facultyBottom.map((f, i) => (
-                <FacultyCard key={f.name} f={f} delay={i * 90} aspect="aspect-[308/546]" />
+                <FacultyCard key={f.name} f={f} delay={i * 90} aspect="aspect-[4/5]" />
               ))}
             </div>
           </div>
