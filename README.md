@@ -20,7 +20,7 @@ rather than double-clicking files) — e.g. `npx http-server out`.
 ```
 app/                 One route per page (/, about, programs, foundation, edu-ignite,
                      edu-edge, faculty, results, admissions, contact) + layout, globals.css, icon.svg
-components/          Header, Footer, UtilityBar, FloatingButtons, Logo, Icon, Eyebrow, ExpBadge,
+components/          Header, Footer, UtilityBar, Logo, Icon, Eyebrow, ExpBadge,
                      IconCircle, SectionHeading, Placeholder, Reveal, StatStrip, ProgramCard,
                      E4Loop, CTABand, OnlineSection, FeeTable, Testimonials, Accordion,
                      EnquiryForm, ResultsTabs

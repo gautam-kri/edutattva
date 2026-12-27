@@ -3,7 +3,6 @@ import { Archivo, Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingButtons from "@/components/FloatingButtons";
 import PageSkeleton from "@/components/PageSkeleton";
 import Analytics from "@/components/Analytics";
 
@@ -105,7 +104,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <FloatingButtons />
       </body>
     </html>
   );
