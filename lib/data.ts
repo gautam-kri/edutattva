@@ -20,7 +20,7 @@ export const site = {
     email: "enquiries.edutattva@gmail.com",
   },
   locations: [
-    { name: "SJPS St John's", area: "Siruseri" },
+    { name: "Vista Billabong High International School", area: "Medavakkam" },
     { name: "BHIS Billabong", area: "Kelambakkam" },
   ],
 };
@@ -250,13 +250,13 @@ export const foundationFees = {
   rows: [
     {
       mode: "Integrated",
-      location: "SJPS St John's, Siruseri",
+      location: "Vista Billabong, Medavakkam",
       timing: "Within school hours",
       prices: ["₹49,560", "₹49,560", "₹56,640"],
     },
     {
       mode: "Coaching",
-      location: "SJPS St John's, Siruseri",
+      location: "Vista Billabong, Medavakkam",
       timing: "Sunday · 6 hrs",
       prices: ["₹42,000", "₹42,000", "₹48,000"],
     },
@@ -269,7 +269,7 @@ export const igniteWhy = [
   { title: "Board + Competitive, Together", desc: "School and competitive preparation move as one, with no duplication of effort." },
   { title: "Three Tiers to Choose From", desc: "Ignite+ (Integrated, within school hours), Edu Ignite (Hybrid) or Ignite Online (live streaming)." },
   { title: "Study Material Included", desc: "Every fee includes Edutattva study material and online testing platform access." },
-  { title: "Available at Two Campuses", desc: "Offered at SJPS (St John's), Siruseri and BHIS (Billabong), Kelambakkam." },
+  { title: "Available at Two Campuses", desc: "Offered at Vista Billabong High International School, Medavakkam and BHIS (Billabong), Kelambakkam." },
   { title: "Flexible Installments", desc: "Installment options are available for both Grade 9 and Grade 10." },
 ];
 
@@ -286,14 +286,14 @@ export const igniteFees = {
     {
       tier: "Edu Ignite",
       mode: "Hybrid",
-      location: "SJPS Siruseri + Online",
+      location: "Vista Billabong, Medavakkam + Online",
       timing: "Sunday 5 hrs (offline) · Weekday 1.5 hrs, 1 day/week (online)",
       prices: ["₹65,000", "₹65,000"],
     },
     {
       tier: "Ignite+",
       mode: "Integrated",
-      location: "SJPS Siruseri or BHIS Kelambakkam",
+      location: "Vista Billabong, Medavakkam or BHIS Kelambakkam",
       timing: "Within school hours",
       prices: ["Enquire", "Enquire"],
     },
@@ -351,7 +351,7 @@ export const edgeFees = {
     {
       tier: "Edu Edge",
       mode: "Hybrid",
-      location: "SJPS Siruseri + Online",
+      location: "Vista Billabong, Medavakkam + Online",
       timing: "Sunday 6 hrs (offline) · Weekdays 2 hrs/day, 3 days/week, 6–8 PM (online)",
       prices: ["₹80,000", "₹75,000"],
     },
@@ -445,7 +445,7 @@ export const faqs = [
   },
   {
     q: "Where are the campuses?",
-    a: "SJPS (St John's), Siruseri and BHIS (Billabong), Kelambakkam. Online programs are available from anywhere.",
+    a: "Vista Billabong High International School, Medavakkam and BHIS (Billabong), Kelambakkam. Online programs are available from anywhere.",
   },
   {
     q: "Are installments available?",

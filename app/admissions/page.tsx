@@ -30,7 +30,7 @@ const reassurance: { icon: IconName; tone: string; title: string; desc: string }
     icon: "pin",
     tone: "bg-crimson/12 text-crimson",
     title: "Two campuses + online",
-    desc: "SJPS (St John's), Siruseri and BHIS (Billabong), Kelambakkam — or learn live from anywhere.",
+    desc: "Vista Billabong High International School, Medavakkam and BHIS (Billabong), Kelambakkam — or learn live from anywhere.",
   },
 ];
 

@@ -27,6 +27,12 @@ import Icon from "./Icon";
  * page is on screen the atmospheric arrival plays: the glows bloom, a light
  * sweep crosses the panel and the gold rule draws out.
  *
+ * Announcement mode: a promo with no `registrationCloses` has no date to count
+ * down to, so `promo.announcement` takes the countdown's place in the panel
+ * and in the collapsed bar. With no form URLs either, the register button and
+ * its modal give way to an enquiry button on WhatsApp. Both are decided purely
+ * by which fields lib/promo.ts fills in.
+ *
  * The whole component is gated on `activePromo`; see lib/promo.ts.
  */
 
@@ -48,9 +54,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 type Box = { left: number; top: number; fontSize: string };
 
-function useCountdown(deadline: string) {
+function useCountdown(deadline: string | undefined) {
   const [msLeft, setMsLeft] = useState<number | null>(null);
   useEffect(() => {
+    if (!deadline) return;
     const end = new Date(deadline).getTime();
     const tick = () => setMsLeft(Math.max(0, end - Date.now()));
     tick();
@@ -109,15 +116,23 @@ function PromoPanel({ promo }: { promo: Promo }) {
    * until React caught up. This collapses it to the bar before anything paints;
    * React then hydrates into the same state.
    */
-  const collapseBoot = `(function(){
-try{var e=new Date(${JSON.stringify(promo.registrationCloses)}).getTime();
+  /*
+   * Fills the countdown digits during parse, so a slow load never shows
+   * 00:00:00:00. Empty in announcement mode — there are no digits to fill.
+   */
+  const countdownBoot = promo.registrationCloses
+    ? `try{var e=new Date(${JSON.stringify(promo.registrationCloses)}).getTime();
 var s=Math.max(0,Math.floor((e-Date.now())/1000));
 var v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
 var n=document.querySelectorAll("[data-cd]");
 for(var i=0;i<n.length;i++){var k=v[n[i].getAttribute("data-cd")];n[i].textContent=(k<10?"0":"")+k;}}catch(e){}
-try{if(sessionStorage.getItem(${JSON.stringify(
-      storageKey
-    )})!=="1")return;var w=document.getElementById("promo-wrap"),p=document.getElementById("promo-panel");if(!w||!p)return;var b=(window.innerWidth>=768?56:52)+"px";w.style.height=b;p.style.height=b;}catch(e){}})();`;
+`
+    : "";
+
+  const collapseBoot = `(function(){
+${countdownBoot}try{if(sessionStorage.getItem(${JSON.stringify(
+    storageKey
+  )})!=="1")return;var w=document.getElementById("promo-wrap"),p=document.getElementById("promo-panel");if(!w||!p)return;var b=(window.innerWidth>=768?56:52)+"px";w.style.height=b;p.style.height=b;}catch(e){}})();`;
 
   // Re-check the display window on every load: a promo baked into the static
   // export at build time retires itself once its window has passed.
@@ -264,6 +279,13 @@ try{if(sessionStorage.getItem(${JSON.stringify(
 
   const heightTransition = ready ? `height ${DURATION}ms ${EASE}` : "none";
   const askHref = whatsappLink(promo.enquiryMessage);
+  /*
+   * Announcement mode: no date is set, so the countdown is replaced by
+   * `promo.announcement` and registration is not open. Both are driven purely
+   * by which fields lib/promo.ts fills in.
+   */
+  const announcement = promo.registrationCloses ? null : promo.announcement;
+  const canRegister = Boolean(promo.formEmbedUrl && promo.formUrl);
   // Before the page is ready the panel has no height at all, so it neither
   // paints nor covers anything during the skeleton phase.
   const panelH = collapsed ? "var(--promo-bar)" : entered ? OPEN_H : "0px";
@@ -404,8 +426,28 @@ try{if(sessionStorage.getItem(${JSON.stringify(
                   frees a full row of height. Every mobile rule below is a
                   max-md: variant, so the desktop layout is untouched.
                 */}
-                <div className="mt-[calc(var(--pv)*2.5)] flex flex-col items-center gap-[var(--pv)] max-md:flex-row max-md:gap-3">
-                  {cd?.over ? (
+                <div
+                  className={`mt-[calc(var(--pv)*2.5)] flex flex-col items-center gap-[var(--pv)] ${
+                    announcement ? "" : "max-md:flex-row max-md:gap-3"
+                  }`}
+                >
+                  {announcement ? (
+                    <>
+                      <span
+                        className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-gold md:text-[0.78rem] [@media(max-height:700px)]:hidden"
+                        style={condensed}
+                      >
+                        <Icon name="calendar" size={14} />
+                        {announcement.pill}
+                      </span>
+                      <p className="max-w-[30rem] text-[min(1rem,2.2vh)] font-bold leading-snug text-white md:text-[min(1.15rem,2.4vh)]">
+                        {announcement.headline}
+                      </p>
+                      <p className="max-w-[30rem] text-[min(0.85rem,2vh)] leading-snug text-white/70">
+                        {announcement.note}
+                      </p>
+                    </>
+                  ) : cd?.over ? (
                     <p className="text-[0.95rem] font-semibold text-white/80">Registration is now closed.</p>
                   ) : (
                     <>
@@ -483,13 +525,24 @@ try{if(sessionStorage.getItem(${JSON.stringify(
                   labels. Desktop keeps its single wrapping row and full labels.
                 */}
                 <div className="mt-[calc(var(--pv)*2.25)] flex w-full max-w-[20rem] flex-col gap-[var(--pv)] max-md:grid max-md:grid-cols-2 md:max-w-[36rem] md:flex-row md:flex-wrap md:justify-center md:gap-3 lg:max-w-none">
-                  <button
-                    type="button"
-                    onClick={() => setFormOpen(true)}
-                    className="btn btn-gold w-full py-[calc(var(--pv)*1.2)] max-md:col-span-2 md:w-auto md:basis-[calc(50%-0.375rem)] md:px-7 lg:basis-auto"
-                  >
-                    Register — {promo.price}
-                  </button>
+                  {canRegister ? (
+                    <button
+                      type="button"
+                      onClick={() => setFormOpen(true)}
+                      className="btn btn-gold w-full py-[calc(var(--pv)*1.2)] max-md:col-span-2 md:w-auto md:basis-[calc(50%-0.375rem)] md:px-7 lg:basis-auto"
+                    >
+                      Register{promo.price ? ` — ${promo.price}` : ""}
+                    </button>
+                  ) : (
+                    <a
+                      href={askHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-gold w-full py-[calc(var(--pv)*1.2)] max-md:col-span-2 md:w-auto md:basis-[calc(50%-0.375rem)] md:px-7 lg:basis-auto"
+                    >
+                      <Icon name="whatsapp" size={19} /> Enquire about dates
+                    </a>
+                  )}
                   {promo.brochureUrl && (
                     <a
                       href={promo.brochureUrl}
@@ -499,24 +552,30 @@ try{if(sessionStorage.getItem(${JSON.stringify(
                       <Icon name="download" size={18} /> Download brochure
                     </a>
                   )}
-                  <a
-                    href={askHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Ask on WhatsApp"
-                    className="btn btn-ghost w-full py-[calc(var(--pv)*1.2)] max-md:px-3 md:w-auto md:basis-[calc(50%-0.375rem)] lg:basis-auto"
-                  >
-                    <Icon name="whatsapp" size={19} />
-                    <span className="md:hidden">WhatsApp</span>
-                    <span className="max-md:hidden">Ask on WhatsApp</span>
-                  </a>
+                  {canRegister && (
+                    <a
+                      href={askHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Ask on WhatsApp"
+                      className="btn btn-ghost w-full py-[calc(var(--pv)*1.2)] max-md:px-3 md:w-auto md:basis-[calc(50%-0.375rem)] lg:basis-auto"
+                    >
+                      <Icon name="whatsapp" size={19} />
+                      <span className="md:hidden">WhatsApp</span>
+                      <span className="max-md:hidden">Ask on WhatsApp</span>
+                    </a>
+                  )}
+                  {/* Without the WhatsApp button beside it, Call takes the
+                      whole mobile row and has room for the number. */}
                   <a
                     href={`tel:${site.phoneDial}`}
                     aria-label={`Call ${site.phoneDisplay}`}
-                    className="btn btn-ghost w-full py-[calc(var(--pv)*1.2)] max-md:px-3 md:w-auto md:basis-[calc(50%-0.375rem)] lg:basis-auto"
+                    className={`btn btn-ghost w-full py-[calc(var(--pv)*1.2)] max-md:px-3 md:w-auto md:basis-[calc(50%-0.375rem)] lg:basis-auto ${
+                      canRegister ? "" : "max-md:col-span-2"
+                    }`}
                   >
                     <Icon name="phone" size={18} />
-                    <span className="md:hidden">Call</span>
+                    <span className="md:hidden">Call{canRegister ? "" : ` ${site.phoneDisplay}`}</span>
                     <span className="max-md:hidden">Call {site.phoneDisplay}</span>
                   </a>
                 </div>
@@ -533,9 +592,11 @@ try{if(sessionStorage.getItem(${JSON.stringify(
             </div>
           </div>
 
-          {/* ---------- Collapsed bar ---------- */}
+          {/* ---------- Collapsed bar ----------
+              Inert until the collapse finishes: its enquiry button lands under the
+              close button, so a double-click there would open WhatsApp. */}
           <div
-            inert={!collapsed}
+            inert={!collapsed || animating}
             className={`absolute inset-x-0 top-0 h-[var(--promo-bar)] transition-opacity duration-300 ${
               collapsed ? "opacity-100 delay-150" : "pointer-events-none opacity-0"
             }`}
@@ -560,25 +621,49 @@ try{if(sessionStorage.getItem(${JSON.stringify(
                 <span className="hidden truncate text-[0.85rem] font-medium text-sky-200 lg:inline">
                   {promo.barSummary}
                 </span>
-                {cd && !cd.over && (
+                {announcement ? (
                   <span
-                    className="ml-auto shrink-0 text-[0.82rem] font-bold tabular-nums tracking-[0.04em] text-gold md:text-[0.95rem]"
+                    className="ml-auto hidden shrink-0 whitespace-nowrap text-[0.72rem] font-bold uppercase tracking-[0.12em] text-gold sm:inline md:text-[0.82rem]"
                     style={condensed}
                   >
-                    {pad(cd.d)}D : {pad(cd.h)}H : {pad(cd.m)}M
-                    <span className="hidden md:inline"> : {pad(cd.s)}S</span>
+                    {announcement.pill}
                   </span>
+                ) : (
+                  cd &&
+                  !cd.over && (
+                    <span
+                      className="ml-auto shrink-0 text-[0.82rem] font-bold tabular-nums tracking-[0.04em] text-gold md:text-[0.95rem]"
+                      style={condensed}
+                    >
+                      {pad(cd.d)}D : {pad(cd.h)}H : {pad(cd.m)}M
+                      <span className="hidden md:inline"> : {pad(cd.s)}S</span>
+                    </span>
+                  )
                 )}
               </button>
-              <button
-                type="button"
-                onClick={() => setFormOpen(true)}
-                className="btn btn-gold shrink-0 px-4 py-2.5 text-[0.78rem] md:px-[1.1rem] md:text-[0.82rem]"
-              >
-                <span>
-                  Register<span className="hidden md:inline"> — {promo.price}</span>
-                </span>
-              </button>
+              {canRegister ? (
+                <button
+                  type="button"
+                  onClick={() => setFormOpen(true)}
+                  className="btn btn-gold shrink-0 px-4 py-2.5 text-[0.78rem] md:px-[1.1rem] md:text-[0.82rem]"
+                >
+                  <span>
+                    Register
+                    {promo.price && <span className="hidden md:inline"> — {promo.price}</span>}
+                  </span>
+                </button>
+              ) : (
+                <a
+                  href={askHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-gold shrink-0 px-4 py-2.5 text-[0.78rem] md:px-[1.1rem] md:text-[0.82rem]"
+                >
+                  <span>
+                    Enquire<span className="hidden md:inline"> about dates</span>
+                  </span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -598,13 +683,31 @@ try{if(sessionStorage.getItem(${JSON.stringify(
 
       <script dangerouslySetInnerHTML={{ __html: collapseBoot }} />
 
-      {formOpen && <FormModal promo={promo} onClose={() => setFormOpen(false)} />}
+      {formOpen && promo.formEmbedUrl && promo.formUrl && (
+        <FormModal
+          promo={promo}
+          embedUrl={promo.formEmbedUrl}
+          formUrl={promo.formUrl}
+          onClose={() => setFormOpen(false)}
+        />
+      )}
     </>
   );
 }
 
 /** The Google Form, embedded in an overlay rather than a new tab. */
-function FormModal({ promo, onClose }: { promo: Promo; onClose: () => void }) {
+function FormModal({
+  promo,
+  embedUrl,
+  formUrl,
+  onClose,
+}: {
+  promo: Promo;
+  /* Passed in rather than read off `promo`, whose form fields are optional. */
+  embedUrl: string;
+  formUrl: string;
+  onClose: () => void;
+}) {
   const [frameLoaded, setFrameLoaded] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -630,7 +733,8 @@ function FormModal({ promo, onClose }: { promo: Promo; onClose: () => void }) {
               Register for {promo.title}
             </h2>
             <p className="mt-0.5 truncate text-[0.8rem] text-muted">
-              {promo.eyebrow} · {promo.price}
+              {promo.eyebrow}
+              {promo.price ? ` · ${promo.price}` : ""}
             </p>
           </div>
           <button
@@ -651,7 +755,7 @@ function FormModal({ promo, onClose }: { promo: Promo; onClose: () => void }) {
             </div>
           )}
           <iframe
-            src={promo.formEmbedUrl}
+            src={embedUrl}
             title={`${promo.title} registration form`}
             className="h-full w-full border-0"
             onLoad={() => setFrameLoaded(true)}
@@ -662,7 +766,7 @@ function FormModal({ promo, onClose }: { promo: Promo; onClose: () => void }) {
           <p className="text-[0.82rem] text-muted">
             Trouble with the form?{" "}
             <a
-              href={promo.formUrl}
+              href={formUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-royal underline underline-offset-2"

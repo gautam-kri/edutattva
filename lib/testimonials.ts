@@ -7,7 +7,7 @@
      ┃
      ┃                        — Lakshmi Narayanan, parent of Aditya
      ┃                        NIT Tiruchirappalli — Mechanical
-     ┃                        Edu Edge, Siruseri · Class of 2025
+     ┃                        Edu Edge, Medavakkam · Class of 2025
 
    `quote` and `parentName` are required. Everything else is optional and
    simply disappears if you leave it out, so a bare quote + name still looks
@@ -37,7 +37,7 @@ export type Testimonial = {
   /** Programme completed. e.g. "Edu Edge" · "Edu Edge+" · "Edu Ignite" · "Ignite+" · "Foundation" */
   program?: string;
 
-  /** Campus or mode. e.g. "Siruseri" · "Kelambakkam" · "Online" */
+  /** Campus or mode. e.g. "Medavakkam" · "Kelambakkam" · "Online" */
   campus?: string;
 
   /** Batch they finished with. e.g. "Class of 2025" */
@@ -55,7 +55,7 @@ export type Testimonial = {
     studentName: "Aditya",
     outcome: "NIT Tiruchirappalli — Mechanical",
     program: "Edu Edge",
-    campus: "Siruseri",
+    campus: "Medavakkam",
     batch: "Class of 2025",
   },
 
@@ -75,7 +75,7 @@ export const testimonials: Testimonial[] = [
     studentName: "Adhithya",
     outcome: "NIT Tiruchirappalli — Mechanical",
     program: "Edu Edge",
-    campus: "Siruseri",
+    campus: "Medavakkam",
     batch: "Class of 2025",
   },
   {
@@ -95,7 +95,7 @@ export const testimonials: Testimonial[] = [
     studentName: "Hariharan",
     outcome: "96% in CBSE Class X",
     program: "Edu Ignite",
-    campus: "Siruseri",
+    campus: "Medavakkam",
     batch: "Class of 2024",
   },
   {
@@ -116,7 +116,7 @@ export const testimonials: Testimonial[] = [
       "What I valued most was that the Olympiad work never came at the cost of school. The two reinforced each other, and my son stopped seeing maths as something to survive.",
     parentName: "Gayathri Ramachandran",
     program: "Foundation",
-    campus: "Siruseri",
+    campus: "Medavakkam",
     batch: "Class of 2024",
   },
 ];

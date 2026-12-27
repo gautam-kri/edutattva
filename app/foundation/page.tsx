@@ -152,7 +152,7 @@ export default function FoundationPage() {
           <SectionHeading
             eyebrow="Program Availability, Location & Fee"
             title="Foundation Program fees (6–8)"
-            intro="Available at SJPS (St John's), Siruseri. Choose the Integrated (within school hours) or Coaching (Sunday, 6 hours) mode."
+            intro="Available at Vista Billabong High International School, Medavakkam. Choose the Integrated (within school hours) or Coaching (Sunday, 6 hours) mode."
           />
           <div className="mt-8">
             <FeeTable fee={foundationFees} />

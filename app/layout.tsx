@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import PageSkeleton from "@/components/PageSkeleton";
+import Analytics from "@/components/Analytics";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -32,10 +33,10 @@ export const metadata: Metadata = {
     template: "%s · Edutattva Classes",
   },
   description:
-    "Edutattva Classes — IIT-JEE, NEET & Foundation coaching in Chennai (Siruseri & Kelambakkam). Mentorship-driven, systems-led preparation with 80+ years of combined faculty experience. Quality at an affordable fee.",
+    "Edutattva Classes — IIT-JEE, NEET & Foundation coaching in Chennai (Medavakkam & Kelambakkam). Mentorship-driven, systems-led preparation with 80+ years of combined faculty experience. Quality at an affordable fee.",
   keywords: [
     "IIT-JEE coaching Chennai",
-    "NEET coaching Siruseri",
+    "NEET coaching Medavakkam",
     "Foundation classes Kelambakkam",
     "Edutattva Classes",
     "JEE NEET Chennai",
@@ -90,6 +91,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         ].map((href) => (
           <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
         ))}
+
+        <Analytics />
 
         <PageSkeleton />
 

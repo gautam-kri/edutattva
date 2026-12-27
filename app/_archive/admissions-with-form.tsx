@@ -119,7 +119,7 @@ export default function AdmissionsPageWithForm() {
                 <div>
                   <h3 className="text-[1.05rem]">Two campuses + online</h3>
                   <p className="mt-1 text-[0.9rem] text-muted">
-                    SJPS (St John&apos;s), Siruseri and BHIS (Billabong), Kelambakkam — or learn live
+                    Vista Billabong High International School, Medavakkam and BHIS (Billabong), Kelambakkam — or learn live
                     from anywhere.
                   </p>
                 </div>

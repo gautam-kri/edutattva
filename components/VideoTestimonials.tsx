@@ -6,7 +6,7 @@ import Icon from "./Icon";
 
 /* Shown until clips are added to public/video_testimonials/. */
 const placeholders = [
-  { name: "Parent — Grade 10 student", institute: "Siruseri", title: "" },
+  { name: "Parent — Grade 10 student", institute: "Medavakkam", title: "" },
   { name: "Edu Edge student", institute: "Grade 12 · JEE", title: "" },
   { name: "Parent — Foundation student", institute: "Kelambakkam", title: "" },
 ];

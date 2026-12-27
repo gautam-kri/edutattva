@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { testimonials, type Testimonial } from "@/lib/testimonials";
 import Icon from "./Icon";
 
-/** "Edu Edge, Siruseri · Class of 2025" — skips whatever is missing. */
+/** "Edu Edge, Medavakkam · Class of 2025" — skips whatever is missing. */
 function metaLine(t: Testimonial) {
   const place = [t.program, t.campus].filter(Boolean).join(", ");
   return [place, t.batch].filter(Boolean).join(" · ");

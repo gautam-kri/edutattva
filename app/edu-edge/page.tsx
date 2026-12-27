@@ -157,7 +157,7 @@ export default function EduEdgePage() {
           <SectionHeading
             eyebrow="Program Availability, Location & Fee"
             title="Edu Edge fees (11–12)"
-            intro="Each delivery mode is a tier of the program: Edu Edge Online (live streaming), Edu Edge (Hybrid — Sunday offline plus weekday online at SJPS Siruseri) and Edu Edge+ (Integrated, within school hours at BHIS Kelambakkam). Installments available."
+            intro="Each delivery mode is a tier of the program: Edu Edge Online (live streaming), Edu Edge (Hybrid — Sunday offline plus weekday online at Vista Billabong, Medavakkam) and Edu Edge+ (Integrated, within school hours at BHIS Kelambakkam). Installments available."
           />
           <div className="mt-8">
             <FeeTable fee={edgeFees} tutoringNote />

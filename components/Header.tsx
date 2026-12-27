@@ -20,6 +20,17 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [progOpen, setProgOpen] = useState(false);
+  /**
+   * Label of a desktop dropdown that a click has just dismissed.
+   *
+   * The panel itself opens on CSS :hover / :focus-within. That alone never
+   * closes after a click: Next navigates on the client, so the link you clicked
+   * keeps DOM focus and :focus-within holds the panel open over the new page.
+   * Hiding it with `hidden` (display:none) beats the visibility/opacity the
+   * hover rules set, so no ordering fight. Cleared when the pointer leaves, so
+   * hovering back in reopens it as usual.
+   */
+  const [dismissed, setDismissed] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -28,11 +39,21 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile drawer on route change.
+  // Close the mobile drawer and any dismissed dropdown on route change.
   useEffect(() => {
     setOpen(false);
     setProgOpen(false);
+    setDismissed(null);
   }, [pathname]);
+
+  /** Shut the desktop dropdown after a click, and drop focus so it stays shut. */
+  function closeDropdown(label: string) {
+    return (e: React.MouseEvent<HTMLAnchorElement>) => {
+      // Keyboard activation reports detail 0 — leave focus where it is there.
+      if (e.detail > 0) (document.activeElement as HTMLElement | null)?.blur?.();
+      setDismissed(label);
+    };
+  }
 
   /**
    * A link to the page you are already on is inert in Next, so nothing happens.
@@ -84,11 +105,18 @@ export default function Header() {
         <ul className="hidden items-center gap-1 lg:flex">
           {nav.map((item) =>
             item.children ? (
-              <li key={item.label} className="group relative">
+              <li
+                key={item.label}
+                className="group relative"
+                onMouseLeave={() => setDismissed(null)}
+              >
                 <Link
                   href={item.href}
                   aria-haspopup="true"
-                  onClick={samePageToTop(item.href)}
+                  onClick={(e) => {
+                    samePageToTop(item.href)(e);
+                    closeDropdown(item.label)(e);
+                  }}
                   className={`flex items-center gap-1 rounded-full px-2.5 py-2 text-[0.92rem] font-semibold transition-colors xl:px-3.5 xl:text-[0.95rem] ${
                     isActive(pathname, item.href)
                       ? "text-royal"
@@ -98,13 +126,20 @@ export default function Header() {
                   {item.label}
                   <Icon name="chevron" size={16} className="transition-transform group-hover:rotate-180" />
                 </Link>
-                <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div
+                  className={`invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
+                    dismissed === item.label ? "hidden" : ""
+                  }`}
+                >
                   <ul className="w-64 overflow-hidden rounded-2xl border border-sky-200 bg-white p-2 shadow-[var(--shadow-lift)]">
                     {item.children.map((c) => (
                       <li key={c.href}>
                         <Link
                           href={c.href}
-                          onClick={samePageToTop(c.href)}
+                          onClick={(e) => {
+                            samePageToTop(c.href)(e);
+                            closeDropdown(item.label)(e);
+                          }}
                           className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-sky"
                         >
                           <span className="font-semibold text-navy">{c.label}</span>

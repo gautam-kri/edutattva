@@ -1,7 +1,7 @@
 # Edutattva Classes — Marketing Website
 
 Production marketing site for **Edutattva Classes** — an IIT-JEE | NEET | Foundation coaching
-institute in Chennai (Siruseri / Kelambakkam). Built with **Next.js 16 (App Router) + TypeScript +
+institute in Chennai (Medavakkam / Kelambakkam). Built with **Next.js 16 (App Router) + TypeScript +
 Tailwind CSS v4**, statically exportable to a portable `out/` folder with no server dependency.
 
 ## Getting started

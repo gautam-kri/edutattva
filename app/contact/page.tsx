@@ -9,7 +9,7 @@ import Icon, { type IconName } from "@/components/Icon";
 export const metadata: Metadata = {
   title: "Contact — Call, WhatsApp or Visit Us in Chennai",
   description:
-    "Contact Edutattva Classes: call 7075 7075 40, WhatsApp us, email enquiries.edutattva@gmail.com, or visit our SJPS Siruseri and BHIS Kelambakkam campuses.",
+    "Contact Edutattva Classes: call 7075 7075 40, WhatsApp us, email enquiries.edutattva@gmail.com, or visit our Medavakkam and Kelambakkam campuses.",
 };
 
 const methods: { icon: IconName; label: string; value: string; href: string; tone: string }[] = [
@@ -20,9 +20,9 @@ const methods: { icon: IconName; label: string; value: string; href: string; ton
 
 const campuses = [
   {
-    name: "SJPS (St John's), Siruseri",
+    name: "Vista Billabong High International School, Medavakkam",
     note: "Integrated & Foundation programs",
-    query: "SJPS St John's Siruseri Chennai",
+    query: "Vista Billabong High International School Medavakkam Chennai",
   },
   {
     name: "BHIS (Billabong), Kelambakkam",
