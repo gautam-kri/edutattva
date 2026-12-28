@@ -172,143 +172,141 @@ export default function HomePage() {
       {/* ============ OPENING: hero + stats + trust, one viewport tall ============ */}
       <div className={openingFrame}>
 
-      {/* ============ HERO ============ */}
-      <section className={`relative overflow-hidden bg-navy text-white ${heroSection}`}>
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(135deg,#0A1F44 0%,#0A1F44 45%,#12305f 100%)" }}
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 dotgrid opacity-50" aria-hidden="true" />
-        <div
-          className="pointer-events-none absolute -left-24 top-10 h-96 w-96 rounded-full opacity-40 blur-3xl"
-          style={{ background: "radial-gradient(circle,rgba(27,74,160,0.9),transparent 70%)" }}
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 right-10 h-96 w-96 rounded-full opacity-25 blur-3xl"
-          style={{ background: "radial-gradient(circle,rgba(245,183,0,0.55),transparent 70%)" }}
-          aria-hidden="true"
-        />
+        {/* ============ HERO ============ */}
+        <section className={`relative overflow-hidden bg-navy text-white ${heroSection}`}>
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(135deg,#0A1F44 0%,#0A1F44 45%,#12305f 100%)" }}
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 dotgrid opacity-50" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute -left-24 top-10 h-96 w-96 rounded-full opacity-40 blur-3xl"
+            style={{ background: "radial-gradient(circle,rgba(27,74,160,0.9),transparent 70%)" }}
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-24 right-10 h-96 w-96 rounded-full opacity-25 blur-3xl"
+            style={{ background: "radial-gradient(circle,rgba(245,183,0,0.55),transparent 70%)" }}
+            aria-hidden="true"
+          />
 
-        <HeroFit
-          promoBar={compact}
-          className={`container-x relative grid w-full items-center ${heroCols} ${heroGap} ${heroPad}`}
-        >
-          {/* Left */}
-          <div>
-            <div className="anim-fadeup flex flex-wrap items-center gap-2.5">
-              <span className="chip chip-gold">{site.admissions}</span>
-              <span className="chip chip-lime">Class 6 to 12</span>
+          <HeroFit
+            promoBar={compact}
+            className={`container-x relative grid w-full items-center ${heroCols} ${heroGap} ${heroPad}`}
+          >
+            {/* Left */}
+            <div>
+              <div className="anim-fadeup flex flex-wrap items-center gap-2.5">
+                <span className="chip chip-gold">{site.admissions}</span>
+                <span className="chip chip-lime">Class 6 to 12</span>
+              </div>
+
+              <h1 className={`anim-fadeup delay-1 text-white ${heroTitle}`}>
+                Where Fundamentals
+                <br />
+                Become <span className="hl-gold">Excellence</span>
+              </h1>
+
+              <p
+                className={`anim-fadeup delay-2 font-semibold text-white/90 ${heroTagline}`}
+                style={{ fontFamily: "var(--font-condensed)", letterSpacing: "0.02em" }}
+              >
+                <span className="hl-gold">IITJEE</span> <span className="text-white/40">|</span>{" "}
+                <span className="hl-gold">NEET</span> <span className="text-white/40">|</span>{" "}
+                <span className="hl-gold">Foundation</span>{" "}
+                <span className="text-white/60">— Quality at an Affordable Fee</span>
+              </p>
+
+              <p className={`anim-fadeup delay-2 max-w-xl text-white/70 ${heroBlurb}`}>
+                A mentorship-driven, systems-led coaching institute in Chennai, built by academic
+                minds behind years of IIT-JEE &amp; NEET results.
+              </p>
+
+              <div className={`anim-fadeup delay-3 ${heroCtas}`}>
+                <Link href="/admissions" className={`btn btn-gold ${heroCtaBtn}`}>
+                  Book Free Counselling
+                </Link>
+                <Link href="/programs" className={`btn btn-ghost ${heroCtaBtn}`}>
+                  Explore Programs
+                  <Icon name="arrow" size={18} />
+                </Link>
+              </div>
+
+              <div className={`anim-fadeup delay-4 flex flex-wrap items-center text-white/70 ${heroMeta}`}>
+                <span className="flex items-center gap-2">
+                  <Icon name="users" size={18} className="text-gold" /> 10,000+ students mentored
+                </span>
+                <span className="flex items-center gap-2">
+                  <Icon name="cap" size={18} className="text-gold" /> Top ranks, year after year
+                </span>
+              </div>
             </div>
 
-            <h1 className={`anim-fadeup delay-1 text-white ${heroTitle}`}>
-              Where Fundamentals
-              <br />
-              Become <span className="hl-gold">Excellence</span>
-            </h1>
-
-            <p
-              className={`anim-fadeup delay-2 font-semibold text-white/90 ${heroTagline}`}
-              style={{ fontFamily: "var(--font-condensed)", letterSpacing: "0.02em" }}
-            >
-              <span className="hl-gold">IITJEE</span> <span className="text-white/40">|</span>{" "}
-              <span className="hl-gold">NEET</span> <span className="text-white/40">|</span>{" "}
-              <span className="hl-gold">Foundation</span>{" "}
-              <span className="text-white/60">— Quality at an Affordable Fee</span>
-            </p>
-
-            <p className={`anim-fadeup delay-2 max-w-xl text-white/70 ${heroBlurb}`}>
-              A mentorship-driven, systems-led coaching institute in Chennai, built by academic
-              minds behind years of IIT-JEE &amp; NEET results.
-            </p>
-
-            <div className={`anim-fadeup delay-3 ${heroCtas}`}>
-              <Link href="/admissions" className={`btn btn-gold ${heroCtaBtn}`}>
-                Book Free Counselling
-              </Link>
-              <Link href="/programs" className={`btn btn-ghost ${heroCtaBtn}`}>
-                Explore Programs
-                <Icon name="arrow" size={18} />
-              </Link>
-            </div>
-
-            <div className={`anim-fadeup delay-4 flex flex-wrap items-center text-white/70 ${heroMeta}`}>
-              <span className="flex items-center gap-2">
-                <Icon name="users" size={18} className="text-gold" /> 10,000+ students mentored
-              </span>
-              <span className="flex items-center gap-2">
-                <Icon name="cap" size={18} className="text-gold" /> Top ranks, year after year
-              </span>
-            </div>
-          </div>
-
-          {/* Right — faculty trio, made grand */}
-          <div className="anim-fadeup delay-3">
-            {/*
+            {/* Right — faculty trio, made grand */}
+            <div className="anim-fadeup delay-3">
+              {/*
               While the hero is single-column the trio would otherwise stretch
               the full container and the portraits balloon, so cap it to roughly
               the width it has in the two-column layout. Released at 1110px,
               where it sits in its own column again.
             */}
-            <div
-              className={`grid grid-cols-1 min-[600px]:mx-auto min-[600px]:max-w-[44rem] min-[600px]:grid-cols-3 min-[1110px]:max-w-none ${
-                compact ? "gap-2 sm:gap-3" : "gap-3 sm:gap-4"
-              }`}
-            >
-              {facultySpotlight.map((f) => (
-                <div
-                  key={f.name}
-                  className={`rounded-2xl bg-white/[0.07] shadow-xl ring-1 ring-white/10 backdrop-blur-sm ${facultyCard} ${facultyPad}`}
-                >
-                  <div className={facultyThumb}>
-                    <Photo
-                      src={f.photo}
-                      alt={`${f.name} — ${f.role}`}
-                      aspect={
-                        compact
-                          ? "aspect-square min-[1110px]:aspect-[4/5]"
-                          : "aspect-square min-[600px]:aspect-[3/4]"
-                      }
-                      rounded="rounded-xl"
-                      position="object-top"
-                      priority
-                    />
+              <div
+                className={`grid grid-cols-1 min-[600px]:mx-auto min-[600px]:max-w-[44rem] min-[600px]:grid-cols-3 min-[1110px]:max-w-none ${compact ? "gap-2 sm:gap-3" : "gap-3 sm:gap-4"
+                  }`}
+              >
+                {facultySpotlight.map((f) => (
+                  <div
+                    key={f.name}
+                    className={`rounded-2xl bg-white/[0.07] shadow-xl ring-1 ring-white/10 backdrop-blur-sm ${facultyCard} ${facultyPad}`}
+                  >
+                    <div className={facultyThumb}>
+                      <Photo
+                        src={f.photo}
+                        alt={`${f.name} — ${f.role}`}
+                        aspect={
+                          compact
+                            ? "aspect-square min-[1110px]:aspect-[4/5]"
+                            : "aspect-square min-[600px]:aspect-[3/4]"
+                        }
+                        rounded="rounded-xl"
+                        position="object-top"
+                        priority
+                      />
+                    </div>
+                    <div className={`min-w-0 flex-1 text-left min-[600px]:text-center ${facultyCaption}`}>
+                      <p className={`font-bold leading-tight text-white ${facultyName}`}>
+                        {f.name}
+                      </p>
+                      <p className={`uppercase text-white/60 ${facultyRole}`}>
+                        {f.role}
+                      </p>
+                      <span
+                        className={`inline-block rounded-full bg-crimson font-extrabold leading-none text-white shadow-[0_10px_22px_-10px_rgba(200,16,46,0.8)] ${facultyYears}`}
+                        style={{ fontFamily: "var(--font-condensed)" }}
+                      >
+                        {f.years} YRS
+                      </span>
+                    </div>
                   </div>
-                  <div className={`min-w-0 flex-1 text-left min-[600px]:text-center ${facultyCaption}`}>
-                    <p className={`font-bold leading-tight text-white ${facultyName}`}>
-                      {f.name}
-                    </p>
-                    <p className={`uppercase text-white/60 ${facultyRole}`}>
-                      {f.role}
-                    </p>
-                    <span
-                      className={`inline-block rounded-full bg-crimson font-extrabold leading-none text-white shadow-[0_10px_22px_-10px_rgba(200,16,46,0.8)] ${facultyYears}`}
-                      style={{ fontFamily: "var(--font-condensed)" }}
-                    >
-                      {f.years} YRS
-                    </span>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
+          </HeroFit>
+        </section>
+
+        {/* ============ STAT STRIP ============ */}
+        <section
+          className={`bg-navy-900 ${compact ? "py-5 sm:py-6" : "py-14"
+            }`}
+        >
+          <div className="container-x">
+            <StatStrip compact={compact} />
           </div>
-        </HeroFit>
-      </section>
+        </section>
 
-      {/* ============ STAT STRIP ============ */}
-      <section
-        className={`bg-navy-900 ${
-          compact ? "py-5 sm:py-6" : "py-14"
-        }`}
-      >
-        <div className="container-x">
-          <StatStrip compact={compact} />
-        </div>
-      </section>
-
-      {/* ============ TRUST LINE ============ */}
-      <section
+        {/* ============ TRUST LINE ============ */}
+        {/* <section
         className={`border-b border-sky-200 bg-sky ${
           compact ? "py-4" : "py-8"
         }`}
@@ -337,7 +335,7 @@ export default function HomePage() {
           </p>
         </div>
       </section>
-
+ */}
       </div>
 
       {/* ============ PROGRAMS OVERVIEW ============ */}
